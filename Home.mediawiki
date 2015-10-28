@@ -1,0 +1,28 @@
+Welcome to the AutomatedTfsSync wiki!
+
+This tool is a kind of reinvented bicycle)
+
+Pre-condition of using this tool is a custom attribute ('TC' in my case) within the test assembly which marks each of Test methods in the automation project (custom attribute should be defined explicitly in the utility code). Atribute should receive work item of Test Case as parameter. Example of usage   
+    [TestMethod]
+    [TC(123456)]
+    public void MyTest()
+    {.......}</code></pre>
+
+   TfsSync uses tests assembly (*.dll) as the input paremeter, read all custom attributes and set automation status for the corresponding Test Case items in the TFS. 
+Utility may be run manually as well as within the build template. Launching should be performed with keys. 
+Required keys:
+
+    <b>-p : path to the auto tests accembly (including .*dll)</b>
+
+    -n : name of the TFS project
+
+Not required keys:
+
+    -r : rewrite already defined implementation but ask permission before each rewriting
+
+    -f : uses in pair with –r and force rewriting of implementation 
+
+Recomended usage for automation launching is –r –f (or -rf).
+
+Example of launching TfsSync utility with keys:
+_TfsSync.exe -p "D:\TFS\..\bin\Debug\myautotests.dll" -n Project  -r -f_
