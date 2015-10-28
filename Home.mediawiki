@@ -9,21 +9,21 @@ Precondition of using this tool is a custom attribute ('TC' in my case) within t
     {.......}
 
 TfsSync uses tests assembly (*.dll) as the input parameter, read all custom attributes and set automation status for the corresponding Test Case items. 
-Utility may be run manually as well as within the build template. Launching should be performed with options. 
+Utility may be run manually as well as within the build template. Launching should be performed with arguments. 
 
-Required options:
+Required arguments:
 
    -p : path to the auto tests assembly (including .*dll)
    -n : name of the TFS project
 
-Not required keys:
+Optional arguments:
 
    -r : rewrite already defined implementation but ask permission before each rewriting
    -f : uses in pair with –r and force rewriting of implementation 
 
 Recommended usage for automation launching is <b>–r –f (or -rf)</b>.
 
-Example of launching TfsSync utility with keys:
+Example of launching TfsSync utility with arguments:
  TfsSync.exe -p "D:\TFS\..\bin\Debug\myautotests.dll" -n ProjectName  -r -f
 
 All configurable parameters are stored in <i>App.config</i> file within the project.
