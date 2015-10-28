@@ -2,7 +2,7 @@ Welcome to the AutomatedTfsSync wiki!
 
 This tool is a kind of reinvented bicycle) Main goal is to automate process of linking Test methods with corresponding TFS items. 
 
-Precondition of using this tool is a custom attribute ('TC' in my case) within the test assembly which marks each of Test methods in the automation project (custom attribute should be defined explicitly in the utility code). Attribute should receive work item of Test Case as parameter. Example of usage   
+Precondition of using this tool is a custom attribute ('TC' in my case) within the test assembly which marks each of Test methods in the automation project (custom attribute should be defined explicitly in the utility code). Attribute should receive work item ID of Test Case as a parameter. How to create a custom attribute you can read <a href="https://msdn.microsoft.com/en-us/library/84c42s56(v=vs.110).aspx">here</a>. Example of usage   
     [TestMethod]
     [TC(123456)]
     public void MyTest()
@@ -13,13 +13,13 @@ Utility may be run manually as well as within the build template. Launching shou
 
 Required options:
 
-    -p : path to the auto tests assembly (including .*dll)
-    -n : name of the TFS project
+   -p : path to the auto tests assembly (including .*dll)
+   -n : name of the TFS project
 
 Not required keys:
 
-    -r : rewrite already defined implementation but ask permission before each rewriting
-    -f : uses in pair with –r and force rewriting of implementation 
+   -r : rewrite already defined implementation but ask permission before each rewriting
+   -f : uses in pair with –r and force rewriting of implementation 
 
 Recommended usage for automation launching is <b>–r –f (or -rf)</b>.
 
