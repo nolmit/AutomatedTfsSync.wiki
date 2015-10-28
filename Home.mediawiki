@@ -1,6 +1,6 @@
 Welcome to the AutomatedTfsSync wiki!
 
-This tool is a kind of reinvented bicycle) Main goal is to automate process of linking Test methods with corresponding TFS item. 
+This tool is a kind of reinvented bicycle) Main goal is to automate process of linking Test methods with corresponding TFS items. 
 
 Precondition of using this tool is a custom attribute ('TC' in my case) within the test assembly which marks each of Test methods in the automation project (custom attribute should be defined explicitly in the utility code). Attribute should receive work item of Test Case as parameter. Example of usage   
     [TestMethod]
